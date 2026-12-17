@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陪办小宠 · 桌面任务屋</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pet-avatar.css">
+</head>
+<body>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="7" cy="7" rx="2.2" ry="3"/><ellipse cx="17" cy="7" rx="2.2" ry="3"/><ellipse cx="3.5" cy="12" rx="2" ry="2.6"/><ellipse cx="20.5" cy="12" rx="2" ry="2.6"/><path d="M12 11c-3 0-5.5 3.4-5.5 6 0 2 1.6 3 3.2 2.6 1.5-.4 3.1-.4 4.6 0 1.6.4 3.2-.6 3.2-2.6 0-2.6-2.5-6-5.5-6Z"/></symbol>
+  <symbol id="i-today" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></symbol>
+  <symbol id="i-cat" viewBox="0 0 24 24"><path d="M4 10 3 3l6 4a12 12 0 0 1 6 0l6-4-1 7a8 8 0 1 1-16 0Z"/><path d="M8 13h.01M16 13h.01M10 16c1.2 1 2.8 1 4 0"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-widget" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 8.5c-.6-.7-1.5-1-2.5-1-1.7 0-3 .9-3 2.2 0 3.2 6 1.4 6 4.6 0 1.3-1.3 2.2-3 2.2-1.1 0-2.1-.4-2.8-1.2M12 5.5v13"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18l-2 8H5l-2-8ZM7 7c0-1 1-2 2-2M12 7c0-1 1-2 2-2M17 7c0-1 1-2 2-2"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3ZM6 12V5a2 2 0 0 1 4 0M7 20l-1 2M17 20l1 2"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><path d="M12 22v-7M8 22h8M12 15c-5 0-8-3-8-8 5 0 8 3 8 8ZM12 15c0-5 3-8 8-8 0 5-3 8-8 8Z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5a2 2 0 0 1 4 0v7-9a2 2 0 0 1 4 0v9-6a2 2 0 0 1 4 0v9c0 4-3 7-7 7h-1c-3 0-5-2-6-4l-3-5a2 2 0 0 1 3-2l2 2Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+</svg>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-paw"></use></svg></span><b>陪办小宠</b><small>桌面任务屋</small></div>
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="today"><svg class="icon"><use href="#i-today"></use></svg>今日任务</button>
+      <button class="nav-item" data-view="done"><svg class="icon"><use href="#i-check"></use></svg>已完成</button>
+      <button class="nav-item" data-view="all"><svg class="icon"><use href="#i-list"></use></svg>全部任务</button>
+      <button class="nav-item" data-view="focus"><svg class="icon"><use href="#i-timer"></use></svg>专注计时</button>
+      <button class="nav-item" data-view="pet"><svg class="icon"><use href="#i-cat"></use></svg>我的小宠</button>
+      <button class="nav-item" data-view="shop"><svg class="icon"><use href="#i-bag"></use></svg>装扮商店</button>
+      <button class="nav-item" data-view="settings"><svg class="icon"><use href="#i-settings"></use></svg>设置</button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-stat"><span>总积分</span><b id="sb-points">0</b></div>
+      <div class="side-stat"><span>今日积分</span><b id="sb-today">0</b></div>
+      <div class="side-stat"><span>金币 / 等级</span><b id="sb-wallet">30 · Lv.1</b></div>
+      <div class="side-tip" id="sb-tip">小提示：完成一轮完整专注才能拿到奖励哦</div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div class="top-title">
+        <h1 id="view-title">今日任务</h1>
+        <p id="today-date"></p>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost icon-btn-labeled" id="btn-toggle-pet" title="显示或隐藏桌宠"><svg class="icon"><use href="#i-paw"></use></svg>桌宠</button>
+        <button class="btn ghost icon-btn-labeled" id="btn-toggle-widget" title="显示或隐藏小组件"><svg class="icon"><use href="#i-widget"></use></svg>小组件</button>
+        <button class="btn primary icon-btn-labeled" id="btn-add"><svg class="icon"><use href="#i-plus"></use></svg>新建任务</button>
+      </div>
+    </header>
+
+    <!-- 任务视图 -->
+    <section class="view" id="view-tasks">
+      <div class="task-toolbar">
+        <div class="chips" id="quick-filters">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="high">高优先</button>
+          <button class="chip" data-filter="today">今天到期</button>
+          <button class="chip" data-filter="overdue">已逾期</button>
+        </div>
+        <span class="count" id="task-count">0 项</span>
+      </div>
+      <div class="task-list" id="task-list"></div>
+      <div class="empty hidden" id="empty-tip">这里空空的，点右上角「新建任务」开始吧 ✨</div>
+    </section>
+
+    <!-- 专注视图 -->
+    <section class="view hidden" id="view-focus">
+      <div class="focus-layout">
+        <div class="focus-card">
+          <h2><svg class="icon"><use href="#i-timer"></use></svg>专注计时</h2>
+          <div class="ring" id="focus-ring">
+            <div class="ring-inner">
+              <span id="focus-time">25:00</span>
+              <small id="focus-phase">准备开始</small>
+            </div>
+          </div>
+          <div class="focus-hint" id="focus-hint">专注中尽量少互动，完整完成一轮才有奖励</div>
+          <div class="focus-buttons">
+            <button class="btn primary" id="focus-start">开始专注</button>
+            <button class="btn" id="focus-pause">暂停</button>
+            <button class="btn" id="focus-resume">继续</button>
+            <button class="btn danger" id="focus-stop">结束</button>
+            <button class="btn ghost" id="focus-reset">重置本轮</button>
+          </div>
+        </div>
+        <div class="focus-side">
+          <div class="panel">
+            <h3>时长设置</h3>
+            <label class="field">专注时长
+              <span class="input-unit"><input type="number" id="work-min" min="1" max="180" value="25"> 分钟</span>
+            </label>
+            <label class="field">休息时长
+              <span class="input-unit"><input type="number" id="break-min" min="1" max="60" value="5"> 分钟</span>
+            </label>
+            <p class="muted">修改会在下一轮生效；也可以直接在输入框改后点「开始专注」。</p>
+          </div>
+          <div class="panel">
+            <h3>专注统计</h3>
+            <div class="kv"><span>今日专注</span><b id="today-focus">0 分钟</b></div>
+            <div class="kv"><span>今日完成</span><b id="focus-sessions">0 轮</b></div>
+            <div class="kv"><span>累计专注</span><b id="focus-total">0 分钟</b></div>
+            <div class="kv"><span>累计轮次</span><b id="focus-total-sessions">0 轮</b></div>
+            <p class="muted">防刷分：中途结束或重置不发积分；每日前 12 轮为全额奖励，之后为安慰奖。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 宠物视图 -->
+    <section class="view hidden" id="view-pet">
+      <div class="pet-layout">
+        <div class="pet-stage">
+          <div class="pet-bubble" id="pet-bubble">你好呀，今天也要一起加油～</div>
+          <div class="pet-big" id="pet-big" data-mode="idle" data-mood="happy">
+            <div class="pet-avatar-host" id="pet-avatar-host"></div>
+            <div class="pet-hat" id="pet-hat"></div>
+            <div class="pet-collar" id="pet-collar"></div>
+            <div class="pet-toy" id="pet-toy"></div>
+            <div class="pet-stage-glow"></div>
+          </div>
+          <div class="pet-name-line"><b id="pet-name">团团</b> <span id="pet-level">Lv.1</span></div>
+          <div class="pet-quick">
+            <button data-act="pet"><svg class="icon"><use href="#i-hand"></use></svg>抚摸</button>
+            <button data-act="feed"><svg class="icon"><use href="#i-bowl"></use></svg>喂食</button>
+            <button data-act="water"><svg class="icon"><use href="#i-drop"></use></svg>喂水</button>
+            <button data-act="play"><svg class="icon"><use href="#i-play"></use></svg>玩耍</button>
+            <button data-act="bath"><svg class="icon"><use href="#i-bath"></use></svg>洗澡</button>
+            <button data-act="walk"><svg class="icon"><use href="#i-walk"></use></svg>散步</button>
+          </div>
+        </div>
+        <div class="pet-side">
+          <div class="panel">
+            <h3>状态</h3>
+            <div class="stat-row"><span><svg class="icon"><use href="#i-bowl"></use></svg>饱食度</span><div class="bar"><i id="bar-hunger"></i></div><b id="val-hunger">70</b></div>
+            <div class="stat-row"><span><svg class="icon"><use href="#i-heart"></use></svg>心情</span><div class="bar"><i id="bar-mood"></i></div><b id="val-mood">80</b></div>
+            <div class="stat-row"><span><svg class="icon"><use href="#i-bath"></use></svg>清洁度</span><div class="bar"><i id="bar-cleanliness"></i></div><b id="val-cleanliness">75</b></div>
+            <div class="stat-row"><span><svg class="icon"><use href="#i-bolt"></use></svg>体力</span><div class="bar"><i id="bar-energy"></i></div><b id="val-energy">85</b></div>
+            <p class="muted">属性会随时间自然下降；低于 30 时小宠会主动提醒你。</p>
+          </div>
+          <div class="panel">
+            <h3>成长</h3>
+            <div class="kv"><span>成长值</span><b id="pet-growth">0</b></div>
+            <div class="kv"><span>金币</span><b id="pet-coins">30</b></div>
+            <div class="kv"><span>亲密度</span><b id="pet-affinity">0</b></div>
+            <div class="rename-row">
+              <input id="pet-name-input" maxlength="10" placeholder="给小宠改个名字">
+              <button class="btn small" id="pet-rename">改名</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 商店 -->
+    <section class="view hidden" id="view-shop">
+      <div class="shop-head">
+        <div><h2>装扮商店</h2><p class="muted">用专注和完成任务赚来的金币装扮你的小宠</p></div>
+        <div class="coin-badge"><svg class="icon"><use href="#i-coin"></use></svg><b id="shop-coins">0</b></div>
+      </div>
+      <div class="shop-grid" id="shop-grid"></div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="view hidden" id="view-settings">
+      <div class="settings-layout">
+        <div class="panel">
+          <h3>提醒</h3>
+          <label class="switch-row">系统通知
+            <input type="checkbox" id="set-notify"><span class="switch"></span>
+          </label>
+          <label class="switch-row">声音提醒
+            <input type="checkbox" id="set-sound"><span class="switch"></span>
+          </label>
+          <label class="switch-row">开机自启动
+            <input type="checkbox" id="set-autostart"><span class="switch"></span>
+          </label>
+          <label class="switch-row">深色模式
+            <input type="checkbox" id="set-theme"><span class="switch"></span>
+          </label>
+        </div>
+        <div class="panel">
+          <h3>悬浮宠物</h3>
+          <label class="field">透明度 <span id="set-opacity-val">92%</span>
+            <input type="range" id="set-opacity" min="15" max="100" value="92">
+          </label>
+          <label class="field">缩放 <span id="set-scale-val">100%</span>
+            <input type="range" id="set-scale" min="50" max="200" step="10" value="100">
+          </label>
+          <p class="muted">拖动宠物窗口可移动位置；在宠物窗口点「—」可收起。</p>
+        </div>
+        <div class="panel">
+          <h3>数据</h3>
+          <p class="muted">所有数据保存在本机 <code>%APPDATA%\peiban-pet\peiban-pet.json</code>，不联网、不上传。</p>
+          <button class="btn danger" id="btn-reset">清空所有数据</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 任务弹窗 -->
+<div class="modal-mask hidden" id="task-modal">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modal-title">新建任务</h2><button class="icon-btn" id="modal-close">✕</button></div>
+    <form id="task-form">
+      <label class="field">任务名称 <input type="text" id="f-title" required maxlength="60" placeholder="要做什么？"></label>
+      <label class="field">备注 <textarea id="f-note" rows="2" maxlength="200" placeholder="补充说明（可选）"></textarea></label>
+      <div class="form-grid">
+        <label class="field">截止时间 <input type="datetime-local" id="f-due"></label>
+        <label class="field">提醒时间 <input type="datetime-local" id="f-remind"></label>
+        <label class="field">优先级
+          <select id="f-priority">
+            <option value="low">低</option>
+            <option value="medium" selected>中</option>
+            <option value="high">高</option>
+          </select>
+        </label>
+        <label class="field">重复
+          <select id="f-repeat">
+            <option value="none">不重复</option>
+            <option value="daily">每天</option>
+            <option value="weekdays">工作日</option>
+            <option value="weekly">每周</option>
+            <option value="monthly">每月</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">标签 <input type="text" id="f-tags" maxlength="60" placeholder="用逗号分隔，如：工作,学习"></label>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" id="modal-cancel">取消</button>
+        <button type="submit" class="btn primary">保存任务</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 庆祝动画 -->
+<div class="celebrate hidden" id="celebrate" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  <div class="celebrate-card">
+    <div class="celebrate-pet" id="celebrate-pet" data-mode="happy" data-mood="happy"></div>
+    <div class="celebrate-copy">
+      <span class="eyebrow">FOCUS COMPLETE</span>
+      <h2 id="celebrate-title">专注完成！</h2>
+      <p id="celebrate-text">获得 30 积分，小宠也更开心啦</p>
+      <button class="btn primary" id="celebrate-close">继续加油</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/GLTFLoader.js"></script>
+<script src="assets/models/peiban-cat-model.js"></script>
+<script src="js/pet-3d.js"></script>
+<script src="js/pet-avatar.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: privacy
+    attributes:
+      label: Should it remain fully offline?
+      options:
+        - Yes, fully offline
+        - Optional network feature
+        - Not sure
+    validations:
+      required: true

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陪办小宠 · 3D 验收</title>
+  <link rel="stylesheet" href="css/pet-avatar.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%, #fff7ec, #f4e8dc); font-family: "Microsoft YaHei UI", sans-serif; color: #4a382e; }
+    .page { width: min(760px, 92vw); text-align: center; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    p { margin: 0 0 18px; color: #927b6b; font-size: 13px; }
+    .stage { width: 360px; height: 360px; margin: 0 auto 18px; position: relative; border-radius: 36px; background: rgba(255,255,255,.62); border: 1px solid rgba(239,226,216,.9); box-shadow: 0 24px 60px -28px rgba(90,60,40,.4); overflow: hidden; }
+    .stage::before { content: ""; position: absolute; inset: 40px; border-radius: 50%; background: radial-gradient(circle, rgba(255,213,150,.55), transparent 68%); }
+    #preview-pet { position: absolute; inset: 24px; cursor: pointer; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    button { border: 1px solid #ead8ca; background: #fff; color: #6b4b2d; padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13px; transition: .18s ease; }
+    button:hover, button.active { background: #c85f38; border-color: #c85f38; color: #fff; transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>陪办小宠 · 实时 3D</h1>
+    <p>点击场景或下方按钮，检查造型、灯光与情景特效</p>
+    <div class="stage"><div id="preview-pet" data-mode="idle" data-mood="happy"></div></div>
+    <div class="controls">
+      <button data-mode="idle" class="active">待机</button>
+      <button data-mode="pet">抚摸</button>
+      <button data-mode="feed">喂食</button>
+      <button data-mode="water">喂水</button>
+      <button data-mode="play">玩耍</button>
+      <button data-mode="bath">洗澡</button>
+      <button data-mode="walk">散步</button>
+      <button data-mode="happy">庆祝</button>
+    </div>
+  </div>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/GLTFLoader.js"></script>
+  <script src="assets/models/peiban-cat-model.js"></script>
+  <script src="js/pet-3d.js"></script>
+  <script src="js/pet-avatar.js"></script>
+  <script>
+    PetAvatar.mount('preview-pet');
+    const pet = document.getElementById('preview-pet');
+    const buttons = document.querySelectorAll('button[data-mode]');
+    const initialMode = new URLSearchParams(location.search).get('mode') || 'idle';
+    pet.dataset.mode = initialMode;
+    buttons.forEach((button) => button.classList.toggle('active', button.dataset.mode === initialMode));
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      buttons.forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+      pet.dataset.mode = button.dataset.mode;
+      if (button.dataset.mode !== 'idle') setTimeout(() => {
+        pet.dataset.mode = 'idle';
+        buttons.forEach((item) => item.classList.remove('active'));
+        buttons[0].classList.add('active');
+      }, 3200);
+    }));
+    pet.addEventListener('click', () => { pet.dataset.mode = 'pet'; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>陪办小宠</title>
+  <link rel="stylesheet" href="css/pet.css">
+  <link rel="stylesheet" href="css/pet-avatar.css">
+</head>
+<body>
+  <div class="pet-wrap" id="wrap">
+    <div class="bubble hidden" id="bubble"></div>
+    <div class="avatar" id="avatar" data-mode="idle" data-mood="happy" title="点我摸摸头">
+      <div class="pet-avatar-host" id="pet-avatar-host"></div>
+      <div class="hat" id="hat"></div>
+      <div class="collar" id="collar"></div>
+      <div class="avatar-glow"></div>
+    </div>
+    <div class="label" id="label">团团 Lv.1</div>
+    <div class="mini" id="mini">😊 80 · 🍚 70</div>
+    <div class="tools">
+      <button data-act="pet" title="抚摸" aria-label="抚摸"><svg class="icon" viewBox="0 0 24 24"><path d="M8 13V5a2 2 0 0 1 4 0v7-9a2 2 0 0 1 4 0v9-6a2 2 0 0 1 4 0v9c0 4-3 7-7 7h-1c-3 0-5-2-6-4l-3-5a2 2 0 0 1 3-2l2 2Z"/></svg></button>
+      <button data-act="feed" title="喂食" aria-label="喂食"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11h18l-2 8H5l-2-8ZM7 7c0-1 1-2 2-2M12 7c0-1 1-2 2-2M17 7c0-1 1-2 2-2"/></svg></button>
+      <button data-act="play" title="玩耍" aria-label="玩耍"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg></button>
+      <button id="collapse" title="收起" aria-label="收起">−</button>
+      <button id="open" title="打开主界面" aria-label="打开主界面"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+    </div>
+  </div>
+  <div class="collapsed hidden" id="collapsed" title="展开小宠"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="7" cy="7" rx="2.2" ry="3"/><ellipse cx="17" cy="7" rx="2.2" ry="3"/><ellipse cx="3.5" cy="12" rx="2" ry="2.6"/><ellipse cx="20.5" cy="12" rx="2" ry="2.6"/><path d="M12 11c-3 0-5.5 3.4-5.5 6 0 2 1.6 3 3.2 2.6 1.5-.4 3.1-.4 4.6 0 1.6.4 3.2-.6 3.2-2.6 0-2.6-2.5-6-5.5-6Z"/></svg></div>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/GLTFLoader.js"></script>
+  <script src="assets/models/peiban-cat-model.js"></script>
+  <script src="js/pet-3d.js"></script>
+  <script src="js/pet-avatar.js"></script>
+  <script src="js/pet.js"></script>
+</body>
+</html>

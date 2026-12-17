@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>陪办小宠 · 桌面小组件</title>
+  <link rel="stylesheet" href="css/widget.css">
+  <link rel="stylesheet" href="css/pet-avatar.css">
+</head>
+<body>
+  <div class="widget" id="widget">
+    <div class="w-head">
+      <span><svg class="icon" viewBox="0 0 24 24"><ellipse cx="7" cy="7" rx="2.2" ry="3"/><ellipse cx="17" cy="7" rx="2.2" ry="3"/><ellipse cx="3.5" cy="12" rx="2" ry="2.6"/><ellipse cx="20.5" cy="12" rx="2" ry="2.6"/><path d="M12 11c-3 0-5.5 3.4-5.5 6 0 2 1.6 3 3.2 2.6 1.5-.4 3.1-.4 4.6 0 1.6.4 3.2-.6 3.2-2.6 0-2.6-2.5-6-5.5-6Z"/></svg>陪办小宠</span>
+      <div class="w-btns">
+        <button id="open" title="打开主界面" aria-label="打开主界面"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+        <button id="collapse" title="收起" aria-label="收起">−</button>
+      </div>
+    </div>
+    <div class="w-top">
+      <div class="w-card"><small>待办</small><b id="w-pending">0</b><span>项</span></div>
+      <div class="w-card"><small>今日积分</small><b id="w-points">0</b><span>分</span></div>
+    </div>
+    <div class="w-next">
+      <small>下一任务</small>
+      <div class="w-task" id="w-task">暂无待办，休息一下吧</div>
+      <div class="w-due" id="w-due"></div>
+    </div>
+    <div class="w-focus">
+      <div class="w-line"><small>专注倒计时</small><b id="w-timer">未开始</b></div>
+      <div class="w-bar"><i id="w-focus-bar"></i></div>
+    </div>
+    <div class="w-pet">
+      <div class="w-pet-avatar" id="w-pet-avatar" data-mode="idle" data-mood="happy"></div>
+      <span id="w-pet-status">团团 · 心情不错</span>
+      <span class="w-level" id="w-level">Lv.1</span>
+    </div>
+  </div>
+  <div class="collapsed hidden" id="collapsed" title="展开小组件"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/GLTFLoader.js"></script>
+  <script src="assets/models/peiban-cat-model.js"></script>
+  <script src="js/pet-3d.js"></script>
+  <script src="js/pet-avatar.js"></script>
+  <script src="js/widget.js"></script>
+</body>
+</html>

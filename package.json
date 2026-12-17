@@ -1,0 +1,79 @@
+{
+  "name": "peiban-pet",
+  "version": "1.2.0",
+  "description": "陪办小宠 - 桌面萌宠任务屋：任务提醒、专注计时与实时 3D 桌面宠物养成",
+  "main": "main.js",
+  "author": "wjj",
+  "license": "MIT",
+  "keywords": [
+    "desktop-pet",
+    "virtual-pet",
+    "3d-pet",
+    "pomodoro",
+    "focus-timer",
+    "task-reminder",
+    "todo",
+    "offline",
+    "electron",
+    "windows",
+    "桌面宠物",
+    "番茄钟",
+    "任务提醒"
+  ],
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "test": "node tests/engine.test.js && node tests/pet3d-model.test.js",
+    "pack": "electron-builder --dir",
+    "build:win": "electron-builder --win --x64",
+    "build:win32": "electron-builder --win --ia32",
+    "build:all": "electron-builder --win --x64 --ia32"
+  },
+  "devDependencies": {
+    "electron": "28.3.3",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.peiban.pet.desktop",
+    "productName": "陪办小宠",
+    "copyright": "Copyright © 2026 wjj",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "PeibanPet-Setup-${version}.${ext}",
+      "legalTrademarks": ""
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "陪办小宠",
+      "deleteAppDataOnUninstall": false,
+      "language": "2052"
+    },
+    "portable": {
+      "artifactName": "PeibanPet-Portable-${version}.${ext}"
+    }
+  }
+}
