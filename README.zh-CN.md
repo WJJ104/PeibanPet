@@ -8,6 +8,14 @@
 
 ![陪办小宠 3D 团子猫](src/renderer/assets/models/peiban-cat-preview.png)
 
+## 下载安装包（Windows）
+
+无需 Node.js，也无需自己构建，直接下载安装即可使用：
+
+**[⬇️ 下载 PeibanPet-Setup-1.2.0.exe（73 MB）](https://github.com/WJJ104/PeibanPet/releases/download/v1.2.0/PeibanPet-Setup-1.2.0.exe)** · [全部版本](https://github.com/WJJ104/PeibanPet/releases)
+
+> 安装包未签名，首次运行 Windows 可能出现 SmartScreen 提示，选择「更多信息 → 仍要运行」即可。需要 Windows 10/11 x64，完全离线运行，无需账号。
+
 ## 陪办小宠是什么？
 
 陪办小宠是一款**桌面任务管理、专注计时与虚拟宠物养成三合一**的轻量应用，适合希望用低压力的方式管理学习与工作的学生和远程办公人群。
@@ -23,8 +31,8 @@
 需要 Windows 10/11、Node.js 18+ 和 npm 9+：
 
 ```bash
-git clone <本仓库地址>.git
-cd peiban-pet
+git clone https://github.com/WJJ104/PeibanPet.git
+cd PeibanPet
 npm install
 npm start
 ```

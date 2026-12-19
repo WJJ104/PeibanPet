@@ -10,6 +10,14 @@
 
 ![PeibanPet 3D pet](src/renderer/assets/models/peiban-cat-preview.png)
 
+## Download (Windows installer)
+
+Grab the ready-to-run installer — no Node.js or build step needed:
+
+**[⬇️ Download PeibanPet-Setup-1.2.0.exe (73 MB)](https://github.com/WJJ104/PeibanPet/releases/download/v1.2.0/PeibanPet-Setup-1.2.0.exe)** · [All releases](https://github.com/WJJ104/PeibanPet/releases)
+
+> The installer is unsigned. Windows SmartScreen may show a warning on first run — choose **More info → Run anyway**. Needs Windows 10/11 x64. Runs fully offline; no account required.
+
 ## What is PeibanPet?
 
 PeibanPet is a **desktop task manager, focus timer, and virtual pet in one small application**. It is designed for students and remote workers who want a calm productivity tool rather than another noisy dashboard.
@@ -25,8 +33,8 @@ The pet is not a static illustration. A local 3D model is rendered in real time 
 Requirements: Windows 10/11, Node.js 18 or later, and npm 9 or later.
 
 ```bash
-git clone <this-repository-url>.git
-cd peiban-pet
+git clone https://github.com/WJJ104/PeibanPet.git
+cd PeibanPet
 npm install
 npm start
 ```
